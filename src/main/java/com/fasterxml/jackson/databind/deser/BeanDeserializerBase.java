@@ -35,8 +35,6 @@ public abstract class BeanDeserializerBase
 
     protected final static PropertyName TEMP_PROPERTY_NAME = new PropertyName("#temporary-name");
 
-    private final static int maxRecursionDepth = 10;
-
     /*
     /**********************************************************
     /* Information regarding type being deserialized

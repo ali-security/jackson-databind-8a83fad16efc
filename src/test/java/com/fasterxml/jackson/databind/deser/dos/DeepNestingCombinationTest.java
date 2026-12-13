@@ -37,8 +37,17 @@ public class DeepNestingCombinationTest extends BaseMapTest
       }
     }
 
-    // NOTE: deeply nested scalar ("primitive") values are bounded by the CVE-2022-42003
-    // fix (`_primitiveRecursionDepth`), not by this Bean-level guard, so that leg is not here.
+    public void testObjectWithPrimitiveFail() throws Exception
+    {
+      try {
+        String doc = fillTemplate(NOT_TOO_DEEP_NESTING, TOO_DEEP_NESTING, NOT_TOO_DEEP_NESTING);
+        DeepNestingCombinationTest n = MAPPER.readValue(doc, DeepNestingCombinationTest.class);
+        fail("Should not pass");
+      } catch (Exception e) {
+            verifyException(e, "Cannot deserialize");
+            verifyException(e, "nested Arrays");
+      }
+    }
 
     public void testObjectWithInObjectFail() throws Exception
     {
